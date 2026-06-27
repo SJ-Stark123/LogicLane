@@ -1,36 +1,27 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <title>Driver Warning System</title>
-    <style>
-        body { transition: background 0.3s; text-align: center; font-family: Arial; }
-    </style>
-</head>
-<body id="body">
+<body id="body" style="text-align:center; padding-top:100px; font-family:sans-serif; background-color:green;">
     <h1 id="status">System Status: Clear</h1>
-    
-    <!-- Firebase SDKs -->
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.0.0/firebase-app.js";
         import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.0.0/firebase-database.js";
 
-        // REPLACE THIS with your specific Firebase config from the Console
-        const firebaseConfig = {
-            databaseURL: "https://your-project-id.firebaseio.com" 
-        };
-
-        const app = initializeApp(firebaseConfig);
+        // Replace the URL below with YOUR Firebase Database URL
+        const app = initializeApp({ databaseURL: "https://logiclane-cbda5-default-rtdb.asia-southeast1.firebasedatabase.app/" });
         const db = getDatabase(app);
-
-        // This line "listens" to the database in real-time
+        
         onValue(ref(db, 'alerts/status'), (snapshot) => {
-            const data = snapshot.val();
-            if (data === "DANGER") {
-                document.getElementById("body").style.backgroundColor = "red";
-                document.getElementById("status").innerText = "WARNING: OBSTACLE!";
+            const status = snapshot.val();
+            const body = document.getElementById("body");
+            const text = document.getElementById("status");
+            
+            if (status === "DANGER") {
+                body.style.backgroundColor = "red";
+                text.innerText = "WARNING: OBSTACLE DETECTED!";
             } else {
-                document.getElementById("body").style.backgroundColor = "green";
-                document.getElementById("status").innerText = "System Status: Clear";
+                body.style.backgroundColor = "green";
+                text.innerText = "System Status: Clear";
             }
         });
     </script>
